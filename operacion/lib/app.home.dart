@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:operacion/pages/suma.pages.dart';
+
+import 'pages/resta.pages.dart';
 
 class AppHome extends StatefulWidget {
   const AppHome({super.key, required this.title});
@@ -10,10 +13,8 @@ class AppHome extends StatefulWidget {
 }
 
 class _AppHomeState extends State<AppHome> {
+  int pagina = 0;
 
-  TextEditingController num1 = TextEditingController();
-  TextEditingController num2 = TextEditingController();
-  double resultado = 0;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -27,42 +28,29 @@ class _AppHomeState extends State<AppHome> {
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text("Numero 1"),
-                TextField(
-                  controller: num1,
-                  decoration: InputDecoration(border: OutlineInputBorder()),
-                ),
-                SizedBox(height: 10),
-                TextField(
-                  controller: num2,
-                  decoration: const InputDecoration(
-                    labelText: "Número 2",
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-                SizedBox(height: 10),
-                ElevatedButton(onPressed: sumar, child: Text("Sumar")),
-                SizedBox(height: 10,),
-                Center(child: Text("Resultado : $resultado")),
-                
-              ],
+              children: [(pagina == 0) ? SumaPages() : RestaPages()],
             ),
           ),
         ),
       ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: pagina,
+        onTap: (index) {
+          setState(() {
+            pagina = index;
+          });
+        },
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.add),
+            label: "Suma",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.remove),
+            label: "Resta",
+          ),
+        ],
+      ),
     );
   }
-  void sumar() {
-  double n1 = double.parse(num1.text);
-  double n2 = double.parse(num1.text);
-  setState(() {
-    resultado = n1 + n2;
-  });
-  
-  print(resultado);
-
 }
-}
-
-
