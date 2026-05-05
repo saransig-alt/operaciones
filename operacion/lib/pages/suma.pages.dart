@@ -17,7 +17,10 @@ class _SumaPagesState extends State<SumaPages> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        TextTitulo(texto: "Calculadora de Suma"),
+        TextTitulo(
+          texto: "Suma",
+          color: Colors.pink,
+        ),
         TextField(
           controller: num1,
           decoration: const InputDecoration(

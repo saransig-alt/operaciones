@@ -17,7 +17,10 @@ class _RestaPagesState extends State<RestaPages> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-       TextTitulo(texto: "Calculadora de Resta"),
+        TextTitulo(
+          texto: "Resta",
+          color: Colors.blue,
+        ),
         TextField(
           controller: num1,
           decoration: const InputDecoration(

@@ -17,7 +17,10 @@ class _MultiplicacionPagesState extends State<MultiplicacionPages> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        TextTitulo(texto: "Calculadora de Multiplicación"),
+        TextTitulo(
+          texto: "Multiplicacion",
+          color: Colors.red,
+        ),
         TextField(
           controller: num1,
           decoration: const InputDecoration(

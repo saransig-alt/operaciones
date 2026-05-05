@@ -17,7 +17,10 @@ class _DivisionPagesState extends State<DivisionPages> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        TextTitulo(texto: "Calculadora de División"),
+        TextTitulo(
+          texto: "Division",
+          color: Colors.orange,
+        ),
         TextField(
           controller: num1,
           decoration: const InputDecoration(

@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import 'pages/resta.pages.dart';
-import 'package:operacion/pages/suma.pages.dart';
-import 'package:operacion/pages/division.pages.dart';
-import 'package:operacion/pages/multiplicacion.pages.dart';
+import 'package:operacion/pages/operacion.page.dart';
+import 'package:operacion/pages/operacion.page.dart';
+
 
 class AppHome extends StatefulWidget {
-  const AppHome({super.key, required this.title});
-
   final String title;
+  const AppHome({super.key, required this.title});
 
   @override
   State<AppHome> createState() => _AppHomeState();
@@ -15,6 +13,14 @@ class AppHome extends StatefulWidget {
 
 class _AppHomeState extends State<AppHome> {
   int pagina = 0;
+
+  List<OperacionPage> lista = [
+    OperacionPage (TipoOperacion.suma, Color.fromARGB(255, 238, 204, 154)),
+    OperacionPage (TipoOperacion.resta, Color.fromARGB(255, 186, 233, 215)),
+    OperacionPage (TipoOperacion.multiplicacion, Color.fromARGB(255, 247, 137, 232)),
+    OperacionPage (TipoOperacion.division, Color.fromARGB(255, 233, 81, 81)),
+
+   ];
 
   @override
   Widget build(BuildContext context) {
@@ -30,10 +36,7 @@ class _AppHomeState extends State<AppHome> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (pagina == 0) const SumaPages(),
-                if (pagina == 1) const RestaPages(),
-                if (pagina == 2) const MultiplicacionPages(),
-                if (pagina == 3) const DivisionPages(),
+                lista[pagina]
               ],
             ),
           ),
