@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:operacion/pages/suma.pages.dart';
-
 import 'pages/resta.pages.dart';
+import 'package:operacion/pages/suma.pages.dart';
+import 'package:operacion/pages/division.pages.dart';
+import 'package:operacion/pages/multiplicacion.pages.dart';
 
 class AppHome extends StatefulWidget {
   const AppHome({super.key, required this.title});
@@ -28,13 +29,19 @@ class _AppHomeState extends State<AppHome> {
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [(pagina == 0) ? SumaPages() : RestaPages()],
+              children: [
+                if (pagina == 0) const SumaPages(),
+                if (pagina == 1) const RestaPages(),
+                if (pagina == 2) const MultiplicacionPages(),
+                if (pagina == 3) const DivisionPages(),
+              ],
             ),
           ),
         ),
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: pagina,
+        type: BottomNavigationBarType.fixed,
         onTap: (index) {
           setState(() {
             pagina = index;
@@ -48,6 +55,14 @@ class _AppHomeState extends State<AppHome> {
           BottomNavigationBarItem(
             icon: Icon(Icons.remove),
             label: "Resta",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.close),
+            label: "Multiplicacion",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.percent),
+            label: "Division",
           ),
         ],
       ),

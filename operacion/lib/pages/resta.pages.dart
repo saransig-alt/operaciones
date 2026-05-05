@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:operacion/widgets/titulo.widget.dart';
 
 class RestaPages extends StatefulWidget {
   const RestaPages({Key? key}) : super(key: key);
@@ -16,10 +17,13 @@ class _RestaPagesState extends State<RestaPages> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text("Numero 1"),
+       TextTitulo(texto: "Calculadora de Resta"),
         TextField(
           controller: num1,
-          decoration: InputDecoration(border: OutlineInputBorder()),
+          decoration: const InputDecoration(
+            labelText: "Número 1",
+            border: OutlineInputBorder(),
+          ),
         ),
         SizedBox(height: 10),
         TextField(

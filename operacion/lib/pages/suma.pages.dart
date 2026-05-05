@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:operacion/widgets/titulo.widget.dart';
 
 class SumaPages extends StatefulWidget {
   const SumaPages({Key? key}) : super(key: key);
@@ -16,10 +17,13 @@ class _SumaPagesState extends State<SumaPages> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text("Numero 1"),
+        TextTitulo(texto: "Calculadora de Suma"),
         TextField(
           controller: num1,
-          decoration: InputDecoration(border: OutlineInputBorder()),
+          decoration: const InputDecoration(
+            labelText: "Número 1",
+            border: OutlineInputBorder(),
+          ),
         ),
         SizedBox(height: 10),
         TextField(
